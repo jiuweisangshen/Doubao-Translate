@@ -4,15 +4,15 @@
 
 **制作人：豆包（使用豆包做的）。** 这个程序的每一行代码、安装包、图标，都是豆包 AI 助手按需求逐条实现并实测出来的，没有套壳任何现成翻译软件。
 
-## 下载
+## 下载（GitHub Releases）
 
 | 版本 | 文件 | 大小 | 下载 |
 | --- | --- | --- | --- |
-| **v1.0.1**（当前 · 新增桌面快捷方式选项） | 安装程序 `translate-setup-1.0.1.exe` | 48.6 MB | https://aka.doubaocdn.com/s/RLdSgoJ9Vz |
-| | 绿色单文件 `translate-1.0.1.exe` | 38.9 MB | https://aka.doubaocdn.com/s/R1cKMfuVPO |
-| v1.0.0（GitHub Releases 存档） | `translate-setup-1.0.0.exe` / `translate-1.0.0.exe` | 48.6 / 38.9 MB | https://github.com/jiuweisangshen/Doubao-Translate/releases/tag/v1.0.0 |
+| **v1.0.1**（当前 · 安装程序新增桌面快捷方式选项） | 安装程序 `translate-setup-1.0.1.exe` | 48.6 MB | https://github.com/jiuweisangshen/Doubao-Translate/releases/latest/download/translate-setup-1.0.1.exe |
+| | 绿色单文件 `translate-1.0.1.exe` | 38.9 MB | https://github.com/jiuweisangshen/Doubao-Translate/releases/latest/download/translate-1.0.1.exe |
+| v1.0.0（历史） | `translate-setup-1.0.0.exe` / `translate-1.0.0.exe` | 48.6 / 38.9 MB | https://github.com/jiuweisangshen/Doubao-Translate/releases/tag/v1.0.0 |
 
-> SHA-256（v1.0.1）
+> SHA-256（v1.0.1，与附件完全一致）
 > 安装程序 `8410611BC4715804AA84D4C2AA3D67CDDBABBFB48506BE8C60484A738A7EACF9`（51,004,833 字节）
 > 单文件 `78E2A9EFC6F19649E2F480B7C2BFD75BC6643EC27658A2FF2361A894ED48D959`（40,837,157 字节）
 
@@ -121,6 +121,8 @@ pip install PySide6 requests pillow winrt-runtime winrt-Windows.Media.Ocr winrt-
 └─ installer.py         安装程序源码（tkinter GUI + --silent / --uninstall）
 ```
 
+> 注意：目前仓库只有文档与发行版二进制，应用源码尚未全部入库；结构如上，源码可直接联系作者或按第六节重新打包。
+
 ## 六、自己打包
 
 ```powershell
@@ -134,7 +136,7 @@ python -m PyInstaller --noconfirm --onefile --windowed --name 翻译 ^
 
 ## 七、已知限制
 
-- 截图识别语种 = 本机已装的 OCR 语言包（默认只有中文、英文）；没装的语言会在卡片上明确提示。
+- 截图识别语种 = 本机已装的 OCR 语言包（默认只中文、英文）；没装的语言会在卡片上明确提示。
 - 在线翻译依赖网络；Bing 免 Key 接口偶尔限流，程序会自动重试并回退 MyMemory。
 - 只做 Windows 10/11（依赖 `winrt` 与 Win32 热键、DPI API）。
 - 安装包未做代码签名，首次运行可能触发 SmartScreen"更多信息 → 仍要运行"。
