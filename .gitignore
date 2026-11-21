@@ -1,0 +1,12 @@
+# 运行时数据，不入库
+.tmp/
+error.log
+config.json
+install.log
+
+# 虚拟环境 / 构建中间产物
+runtime/
+.build/
+*.spec
+__pycache__/
+*.pyc
