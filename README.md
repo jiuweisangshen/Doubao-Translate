@@ -11,10 +11,9 @@
 | --- | --- | --- | --- |
 | **v1.0.2**（当前 · 新增断网自动回退 + 离线包可选组件） | 安装程序 `translate-setup-1.0.2.exe` | 49.2 MB | https://github.com/jiuweisangshen/Doubao-Translate/releases/download/v1.0.2/translate-setup-1.0.2.exe |
 | | 绿色单文件 `translate-1.0.2.exe` | 39.0 MB | https://github.com/jiuweisangshen/Doubao-Translate/releases/download/v1.0.2/translate-1.0.2.exe |
-| v1.0.1（新增桌面快捷方式选项） | `translate-setup-1.0.1.exe` / `translate-1.0.1.exe` | 48.6 / 38.9 MB | https://github.com/jiuweisangshen/Doubao-Translate/releases/tag/v1.0.0 |
-| v1.0.0（存档） | `translate-setup-1.0.0.exe` / `translate-1.0.0.exe` | 48.6 / 38.9 MB | https://github.com/jiuweisangshen/Doubao-Translate/releases/tag/v1.0.0 |
+| v1.0.1（新增桌面快捷方式选项） | `translate-setup-1.0.1.exe` / `translate-1.0.1.exe` | 48.6 / 38.9 MB | https://github.com/jiuweisangshen/Doubao-Translate/releases/tag/v1.0.1 |
 
-> 若 Release 里还没挂上 1.0.2 的附件，可先用 CDN 直链：
+> 若无法从 Release 下载，可先用 CDN 直链：
 > 安装程序 https://aka.doubaocdn.com/s/foK8ZgPt4C · 绿色版 https://aka.doubaocdn.com/s/HbPCtFgxSv
 
 > SHA-256（v1.0.2）
