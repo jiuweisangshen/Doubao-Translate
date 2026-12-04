@@ -9,13 +9,20 @@
 
 | 版本 | 文件 | 大小 | 下载 |
 | --- | --- | --- | --- |
-| **v1.0.2**（当前 · 新增断网自动回退 + 离线包可选组件） | 安装程序 `translate-setup-1.0.2.exe` | 49.2 MB | https://github.com/jiuweisangshen/Doubao-Translate/releases/download/v1.0.2/translate-setup-1.0.2.exe |
-| | 绿色单文件 `translate-1.0.2.exe` | 39.0 MB | https://github.com/jiuweisangshen/Doubao-Translate/releases/download/v1.0.2/translate-1.0.2.exe |
+| **v1.0.3**（当前 · 离线包换成真神经模型） | 安装程序 `translate-setup-1.0.3.exe` | 82.8 MB | https://github.com/jiuweisangshen/Doubao-Translate/releases/download/v1.0.3/translate-setup-1.0.3.exe |
+| | 绿色单文件 `translate-1.0.3.exe` | 72.8 MB | https://github.com/jiuweisangshen/Doubao-Translate/releases/download/v1.0.3/translate-1.0.3.exe |
+| v1.0.2（断网自动回退 + 词表离线包） | `translate-setup-1.0.2.exe` / `translate-1.0.2.exe` | 49.2 / 39.0 MB | https://github.com/jiuweisangshen/Doubao-Translate/releases/tag/v1.0.2 |
 | v1.0.1（新增桌面快捷方式选项） | `translate-setup-1.0.1.exe` / `translate-1.0.1.exe` | 48.6 / 38.9 MB | https://github.com/jiuweisangshen/Doubao-Translate/releases/tag/v1.0.1 |
 
-> 若无法从 Release 下载，可先用 CDN 直链：
-> 安装程序 https://aka.doubaocdn.com/s/foK8ZgPt4C · 绿色版 https://aka.doubaocdn.com/s/HbPCtFgxSv
+> 若 Release 里还没挂上 1.0.3 的附件，可先用 CDN 直链：
+> 安装程序 https://aka.doubaocdn.com/s/NXxnt8jIld · 绿色版 https://aka.doubaocdn.com/s/UQKf2kzPva
+> 离线模型包（单独下载用）https://aka.doubaocdn.com/s/cjtUuOOJT2
 
+> SHA-256（v1.0.3）
+> 安装程序 `92F81B4DD2FF9AAF7B28B42170BA44A00472D92B157F1F8B1D62CAEEBB5EAECB`（86,780,768 字节）
+> 单文件 `0B257E1B0399B74225002DA1E15F6C414BD99703E473FF156C8EC32388AED4E3`（76,307,307 字节）
+> 离线模型包 `offline_model.zip`（69,722,621 字节，解压后 84.9 MB）
+>
 > SHA-256（v1.0.2）
 > 安装程序 `6979CA58821F0C91F8EF8733C7C9E11EA45255A4BC7B4DA9D7B22E9DC5260762`（51,556,494 字节）
 > 单文件 `4F852AD59CA0861C7023F018C0AEC019E39AF6A6270E3FA0A5A2563FEE1D05C3`（40,845,926 字节）
@@ -80,16 +87,16 @@ Minecraft 早年社区有一批用机翻刷出来的中文词条，其中 `Redst
 - **开机自启**：默认开启，托盘右键可随时勾选/取消，只写一行 `HKCU\...\Run`，不需要管理员权限。
 - **截图绝不落盘**：抓屏 → 识别 → 翻译 → 显示全在内存里完成，**不写任何图片文件**，不留历史，卡片关掉即消失。只有识别出来的**文字**会发到翻译接口，图像本身不离开本机。
 - **完全不占 C 盘**：安装程序自动挑 D/E/F/G 里剩余空间最大的盘建目录，临时目录也重定向到安装目录下的 `.tmp`；源码版连 `TEMP` 都被改到程序目录。
-- **低占用**：无本地模型、无后台索引、无自动更新。空闲约 75–80 MB，翻译瞬间 130–150 MB，卡片关掉即回落。
+- **低占用**：无常驻模型、无后台索引、无自动更新。空闲约 75–80 MB，在线翻译瞬间 130–150 MB，卡片关掉即回落；离线模型只在被触发时加载，闲置一分钟后释放。
 - **玻璃卡片 UI**：磨砂悬浮卡片、可拖动、复制按钮、Esc 关闭。
-- **断网不卡死（v1.0.2）**：在线接口（Bing / 微软翻译）连不上时，最多等 **10 秒**就自动切到本机离线包，卡片上标注「· 离线包（词条近似，非整句）」，不会一直转圈卡在翻译界面。
-- **离线包是可选组件（v1.0.2）**：约 0.1 MB，8000 个高频词 + 273 条界面短语，**只支持英语 → 简体中文**。安装时可在勾选项里选择要不要装；装完以后在托盘右键菜单里也能「下载离线翻译包」或「移除离线翻译包」，完全按需。
+- **断网不卡死（v1.0.2 起）**：在线接口（Bing / 微软翻译）连不上时，最多等 **10 秒**就自动切到本机离线模型，卡片上标注「· 离线（本机模型）」，不会一直转圈卡在翻译界面。
+- **离线也是神经模型（v1.0.3 起）**：可选组件，opus-mt en→zh 的 int8 量化版（约 77M 参数，装完占硬盘 84.9 MB，下载 66.5 MB），**整句进、整句出**，只支持英语 → 简体中文。纯 CPU、固定 2 线程、不碰显卡；只在在线真的超时后才加载，首个句子会多花约 1.5 秒，之后每句 0.1–0.2 秒；**闲置 60 秒自动释放**，可用内存低于 1.2 GB 时干脆不加载。峰值内存约 300 MB，只在真正离线翻译那几秒存在。安装时可在勾选项里选择要不要装；装完以后在托盘右键菜单里也能「下载离线翻译包」或「移除离线翻译包」，完全按需。
 
 ## 三、安装（安装包版）
 
 1. 下载 `翻译安装程序.exe`，双击运行（免管理员权限，全部写入 HKCU）。首次运行可能被 SmartScreen 拦一下：点"更多信息 → 仍要运行"。
 2. 默认安装位置：D/E/F/G 中剩余空间 > 1 GB 的盘下建 `翻译` 文件夹；都不满足才退到 `%LOCALAPPDATA%\翻译`。可手动改目录。
-3. 五个勾选项：**开始菜单快捷方式** / **桌面快捷方式** / **开机自启** / **离线翻译包（约 0.1 MB）** / **装完立即运行**（默认全勾）。不勾离线包就是"纯在线"版，装完也能在托盘菜单里再补装。
+3. 五个勾选项：**开始菜单快捷方式** / **桌面快捷方式** / **开机自启** / **离线模型包（英→中 · 下载约 67 MB）** / **装完立即运行**（默认全勾）。不勾离线包就是"纯在线"版，装完也能在托盘菜单里再补装。
 4. 卸载：开始菜单「翻译」右键卸载，或 `设置 → 应用 → 已安装的应用 → 翻译 → 卸载`（UninstallString 已登记为 `"<安装目录>\翻译.exe" --uninstall`），或直接运行 `翻译.exe --uninstall`；加 `--silent` 可无提示静默卸载。会清理自启项、开始菜单与桌面快捷方式、"应用和功能"条目，先关掉还开着的实例，再延时把整个安装目录删干净。
 
 不想安装也行：直接跑 `翻译.exe`（绿色单文件），配置和临时文件都落在 exe 同目录，同样不碰 C 盘。
@@ -102,12 +109,12 @@ Minecraft 早年社区有一批用机翻刷出来的中文词条，其中 `Redst
 翻译.exe --uninstall
 ```
 
-> `--offline-pack` 不带就是纯在线安装；安装目录下会出现 `offline\{en_zh.json, meta.json}` 才是装上了离线包。
+> `--offline-pack` 不带就是纯在线安装；安装目录下会出现 `offline\{model\model.bin, model\shared_vocabulary.json, model\config.json, sentencepiece.model, meta.json}`（约 84.9 MB）才是装上了离线模型。
 
 ## 四、从源码跑
 
 ```powershell
-# 依赖：Python 3.10+、PySide6、requests、pillow、winrt-*
+# 依赖：Python 3.10+、PySide6、requests、pillow、winrt-*、ctranslate2、sentencepiece
 & "F:\翻译\runtime\Scripts\pythonw.exe" "F:\翻译\翻译.pyw"
 ```
 
@@ -120,7 +127,7 @@ Minecraft 早年社区有一批用机翻刷出来的中文词条，其中 `Redst
 
 ```
 翻译/
-├─ 翻译.pyw               入口：DPI 声明、TEMP 重定向、单实例、--uninstall 拦截
+├─ 翻译.pyw               入口：DPI 声明、TEMP 重定向、单实例、--uninstall / --selftest 拦截
 ├─ 启动翻译.vbs          无窗口启动（源码版）
 ├─ 使用说明.txt          给用户的说明书
 ├─ app/
@@ -128,7 +135,7 @@ Minecraft 早年社区有一批用机翻刷出来的中文词条，其中 `Redst
 │  ├─ win32util.py      全局热键、开机自启、窗口置顶等 Win32 封装
 │  ├─ ocr.py            Windows.Media.Ocr 识别 + 语言包探测
 │  ├─ translator.py     整句翻译、断行修复、专有名词保护、多通道回退、10 秒在线预算
-│  ├─ offline.py        离线包：加载/词条近似翻译/下载安装/移除（可选组件）
+│  ├─ offline.py        离线模型：CTranslate2 + sentencepiece 懒加载、内存守卫、闲置释放、下载安装/移除（可选组件）
 │  ├─ theme.py          玻璃卡片配色与样式
 │  ├─ ui_overlay.py     截图遮罩（框选/整屏/取消）
 │  ├─ ui_result.py      结果卡片（上下对照、clamp 到屏幕、滚轮翻页）
@@ -141,11 +148,14 @@ Minecraft 早年社区有一批用机翻刷出来的中文词条，其中 `Redst
 ## 六、自己打包
 
 ```powershell
-pip install pyinstaller
+pip install pyinstaller ctranslate2 sentencepiece numpy
 python -m PyInstaller --noconfirm --onefile --windowed --name 翻译 ^
-  --icon icon.ico --collect-submodules winrt --exclude tkinter ^
+  --icon icon.ico --collect-submodules winrt --collect-dynamic-libs ctranslate2 ^
+  --collect-dynamic-libs sentencepiece --exclude tkinter ^
   翻译.pyw
 ```
+
+`ctranslate2` 与 `sentencepiece` 都是原生扩展，打包必须把 DLL 一起收进来（`collect_dynamic_libs`），否则 exe 跑起来 `import ctranslate2` 会因为缺 `ctranslate2.dll` 直接挂——这也是 1.0.3 体积从 39 MB 涨到 72.8 MB 的原因（`ctranslate2.dll` 本身就有 65 MB）。
 
 安装包是"PyInstaller 单文件安装器 + 内嵌 payload.zip"的做法，`installer.py` 里用 tkinter 画界面、用 PowerShell COM 建开始菜单快捷方式、写 `HKCU` 自启项与卸载键。
 
@@ -153,7 +163,7 @@ python -m PyInstaller --noconfirm --onefile --windowed --name 翻译 ^
 
 - 截图识别的语种 = 本机已安装的 OCR 语言包（默认只有中文、英文）；没装的语言会在卡片上明确提示。
 - 在线翻译依赖网络；Bing 免 Key 接口偶尔会限流，程序会自动重试并回退 MyMemory。
-- 离线包是**词条/短语级近似**（不是神经网络整句），只覆盖英语 → 简体中文，用来兜底看个大概；要整句质量还是得联网。中文、日文等其它语种断网时不做离线翻译。
+- 离线模型是 **77M 参数的小模型**（opus-mt en→zh int8），只覆盖英语 → 简体中文：能整句译、语序是对的，但比在线接口笨，界面短句偶尔生硬（例如 `Sign in to continue.` 会译成"签到继续。"）。要更好的离线质量得换 600M 以上的模型，代价是内存从 300 MB 涨到 1.3 GB 上下，和"别把机器拖垮"的目标冲突，所以没做。中文、日文等其它语种断网时不做离线翻译。
 - 只做 Windows 10/11（依赖 `winrt` 与 Win32 热键、DPI API）。
 - 安装包未做代码签名，首次运行可能触发 SmartScreen"更多信息 → 仍要运行"。
 
